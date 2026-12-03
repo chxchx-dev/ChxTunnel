@@ -1,12 +1,12 @@
 <div align="center">
-  <h1>ChxChx Security</h1>
+  <h1>ChxTunnel</h1>
   <p><strong>Privacidad de red por proceso para Linux.</strong><br>Usa Tor donde tú lo decides, con comandos claros y sesiones aisladas cuando las necesitas.</p>
   <p>
-    <a href="https://github.com/chxchx-dev/chxchx-security-ip/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/chxchx-dev/chxchx-security-ip/ci.yml?branch=main&amp;label=CI" alt="CI"></a>
+    <a href="https://github.com/chxchx-dev/ChxTunnel/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/chxchx-dev/ChxTunnel/ci.yml?branch=main&amp;label=CI" alt="CI"></a>
     <img src="https://img.shields.io/badge/estado-Alpha-orange" alt="Estado Alpha">
     <img src="https://img.shields.io/badge/sistema-Linux-blue" alt="Linux">
     <img src="https://img.shields.io/badge/Python-3.11%2B-blue" alt="Python 3.11 o posterior">
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/chxchx-dev/chxchx-security-ip" alt="Licencia MIT"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/chxchx-dev/ChxTunnel" alt="Licencia MIT"></a>
   </p>
   <p>
     <a href="#instalación">Instalar</a> ·
@@ -19,7 +19,9 @@
 > [!WARNING]
 > **Versión Alpha 0.2.0.** La instalación recomendada descarga desde <code>main</code>. La rama mutable <code>dev</code> recibe mejoras en desarrollo antes de integrarse; puede cambiar sin aviso. La integración privilegiada en una VM desechable y las instalaciones limpias por distribución siguen pendientes.
 
-## ¿Qué es ChxChx Security?
+## ¿Qué es ChxTunnel?
+
+ChxTunnel conserva por ahora el comando `chxsec` y las rutas de instalación existentes.
 
 Una herramienta de terminal para Fedora, Ubuntu y Kali Linux. Coordina Tor, <code>torsocks</code>, NetworkManager, namespaces y <code>nftables</code> para que puedas elegir qué aplicación ejecutas por una ruta protegida.
 
@@ -44,18 +46,18 @@ Los instaladores preparan un entorno Python en <code>~/.local/share/chxchx-secur
 
 | Distribución | Requisitos | Instalador |
 | --- | --- | --- |
-| Fedora | DNF · Python 3.11+ | [Descargar instalador](https://github.com/chxchx-dev/chxchx-security-ip/raw/refs/heads/main/install-remote-fedora.sh?download=1) |
-| Ubuntu 24.04 o posterior | APT · Python 3.11+ | [Descargar instalador](https://github.com/chxchx-dev/chxchx-security-ip/raw/refs/heads/main/install-remote-debian.sh?download=1) |
-| Kali Linux actual | APT · Python 3.11+ | [Descargar instalador](https://github.com/chxchx-dev/chxchx-security-ip/raw/refs/heads/main/install-remote-debian.sh?download=1) |
+| Fedora | DNF · Python 3.11+ | [Descargar instalador](https://github.com/chxchx-dev/ChxTunnel/raw/refs/heads/main/install-remote-fedora.sh?download=1) |
+| Ubuntu 24.04 o posterior | APT · Python 3.11+ | [Descargar instalador](https://github.com/chxchx-dev/ChxTunnel/raw/refs/heads/main/install-remote-debian.sh?download=1) |
+| Kali Linux actual | APT · Python 3.11+ | [Descargar instalador](https://github.com/chxchx-dev/ChxTunnel/raw/refs/heads/main/install-remote-debian.sh?download=1) |
 
-[Descargar el código fuente (.tar.gz)](https://github.com/chxchx-dev/chxchx-security-ip/archive/refs/heads/main.tar.gz)
+[Descargar el código fuente (.tar.gz)](https://github.com/chxchx-dev/ChxTunnel/archive/refs/heads/main.tar.gz)
 
 ### Fedora
 
 ~~~bash
 curl --fail --location --show-error --retry 3 --connect-timeout 20 --max-time 120 \
   --output install-chxsec-fedora.sh \
-  https://raw.githubusercontent.com/chxchx-dev/chxchx-security-ip/main/install-remote-fedora.sh
+  https://raw.githubusercontent.com/chxchx-dev/ChxTunnel/main/install-remote-fedora.sh
 bash install-chxsec-fedora.sh
 ~~~
 
@@ -64,7 +66,7 @@ bash install-chxsec-fedora.sh
 ~~~bash
 curl --fail --location --show-error --retry 3 --connect-timeout 20 --max-time 120 \
   --output install-chxsec-debian.sh \
-  https://raw.githubusercontent.com/chxchx-dev/chxchx-security-ip/main/install-remote-debian.sh
+  https://raw.githubusercontent.com/chxchx-dev/ChxTunnel/main/install-remote-debian.sh
 bash install-chxsec-debian.sh
 ~~~
 
@@ -160,7 +162,7 @@ La sesión completa elimina sus recursos cuando el comando termina, también al 
 
 ## Seguridad y límites
 
-| ChxChx Security hace | No hace |
+| ChxTunnel hace | No hace |
 | --- | --- |
 | Ejecuta mediante Tor procesos compatibles que eliges explícitamente. | No enruta automáticamente todo el equipo. |
 | Falla si no encuentra el listener SOCKS; no usa una conexión directa como alternativa. | No garantiza anonimato ni elimina rastros del sistema. |
@@ -186,7 +188,7 @@ chxsec session destroy <id>
 rm -rf -- "$HOME/.local/share/chxchx-security"
 ~~~
 
-El segundo comando elimina solo los archivos de ChxChx Security; no desinstala Tor, NetworkManager ni otros paquetes del sistema. Si cambiaste <code>XDG_DATA_HOME</code> o <code>CHXSEC_INSTALL_DIR</code>, sustituye la ruta por la ubicación exacta.
+El segundo comando elimina solo los archivos de ChxTunnel; no desinstala Tor, NetworkManager ni otros paquetes del sistema. Si cambiaste <code>XDG_DATA_HOME</code> o <code>CHXSEC_INSTALL_DIR</code>, sustituye la ruta por la ubicación exacta.
 
 <details>
 <summary><strong>Instalar desde una copia local, fijar una versión o desarrollar</strong></summary>
@@ -223,7 +225,7 @@ Para probar la versión en desarrollo en lugar de la instalación recomendada, p
 En Ubuntu o Kali, sustituye `install-chxsec-fedora.sh` por `install-chxsec-debian.sh`.
 
 ~~~bash
-CHXSEC_SOURCE_ARCHIVE_URL="https://github.com/chxchx-dev/chxchx-security-ip/archive/refs/heads/dev.tar.gz" \
+CHXSEC_SOURCE_ARCHIVE_URL="https://github.com/chxchx-dev/ChxTunnel/archive/refs/heads/dev.tar.gz" \
   bash install-chxsec-fedora.sh
 ~~~
 
